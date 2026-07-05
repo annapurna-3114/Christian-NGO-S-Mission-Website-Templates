@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Christian Organisation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8e706c",
+                        "surface-container-highest": "#e5e2e1",
+                        "inverse-on-surface": "#f3f0ef",
+                        "background": "#fcf9f8",
+                        "on-secondary-container": "#745c00",
+                        "tertiary-container": "#3c3d3a",
+                        "surface-dim": "#dcd9d9",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed-dim": "#e9c349",
+                        "tertiary-fixed": "#e4e2de",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "secondary-container": "#fed65b",
+                        "secondary-fixed": "#ffe088",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#800000",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#735c00",
+                        "tertiary-fixed-dim": "#c8c6c3",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#8f0f07",
+                        "on-background": "#1c1b1b",
+                        "surface-bright": "#fcf9f8",
+                        "on-primary-container": "#ff8371",
+                        "inverse-primary": "#ffb4a8",
+                        "inverse-surface": "#313030",
+                        "tertiary": "#272725",
+                        "surface-tint": "#b22b1d",
+                        "primary-fixed": "#ffdad4",
+                        "on-primary-fixed": "#410000",
+                        "surface-container": "#f0eded",
+                        "primary": "#570000",
+                        "on-surface": "#1c1b1b",
+                        "on-surface-variant": "#5a413d",
+                        "outline-variant": "#e2bfb9",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-container": "#a8a7a4",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-tertiary-fixed": "#1b1c1a",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; visibility: hidden; }
+        }
+        .loading-screen {
+            animation: fadeOut 1s ease-in-out 1.5s forwards;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .shimmer-btn:hover {
+            box-shadow: 0 0 20px rgba(233, 195, 73, 0.4);
+            filter: brightness(1.1);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Loading Screen -->
+<div class="loading-screen fixed inset-0 z-[100] bg-primary flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-[64px] text-secondary-fixed mb-4 block" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<h1 class="font-headline-md text-headline-md text-secondary-fixed tracking-widest uppercase">Christian Organisation</h1>
+</div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full h-[72px] z-50 bg-surface/95 backdrop-blur-md border-b border-secondary-container shadow-sm flex items-center">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span class="font-headline-md text-[24px] md:text-headline-md text-primary font-bold tracking-tight">Smile For All</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md uppercase tracking-widest text-primary font-bold border-b-2 border-primary py-1" href="#mission">Mission</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#programs">Programs</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#impact">Impact</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#volunteer">Volunteer</a>
+</nav>
+<button class="bg-primary text-white px-8 py-3 font-label-md text-label-md uppercase tracking-widest shimmer-btn transition-all active:scale-95">
+                Donate
+            </button>
+</div>
+</header>
+<main class="mt-[72px]">
+<!-- Hero Section -->
+<section class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 parallax-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlvEsUAaTesDm0agPTHtrEbYBh4ujapdwfZrNkGWMCkmLgN5SbhKUasIOq2tc4tsKF4WKZgPhMZQu-4BXDTSlU_7L1JzPBQe1ywv9UsSEibRf1lsbhIteIFV4w9eeu4hItXH0zbXlzMNDxNk4xkcxyx6WWYRrBbQt7o9ShJCSsnkFGJxdiTZWTshyV1BgtodF0PtvPstfjZMSAkssZ5ayidUgM710JOVpXRcgxMOjYloCUtC3hx8eMFC8FhQ_3AiDDZJ-vYwtq_8c')"></div>
+<div class="absolute inset-0 bg-primary/40 z-10"></div>
+<div class="relative z-20 text-center text-white px-margin-mobile max-w-4xl reveal active">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">
+                    Restoring Hope, Empowering Futures
+                </h2>
+<p class="font-body-lg text-body-lg md:text-[22px] mb-10 opacity-90 max-w-2xl mx-auto">
+                    Joining hands to end hunger and provide quality education for all. Together, we build resilient communities.
+                </p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="bg-secondary-fixed text-primary px-10 py-5 font-label-md text-label-md uppercase tracking-widest font-bold shimmer-btn">
+                        Our Mission
+                    </button>
+<button class="border-2 border-white text-white px-10 py-5 font-label-md text-label-md uppercase tracking-widest font-bold hover:bg-white hover:text-primary transition-all">
+                        Get Involved
+                    </button>
+</div>
+</div>
+</section>
+<!-- Impact Stats -->
+<section class="py-20 bg-surface-container-low border-b border-secondary-container" id="mission">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter text-center">
+<div class="reveal">
+<div class="font-display-lg text-primary mb-2 counter" data-target="1000000">1M+</div>
+<div class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">Meals Served Annually</div>
+</div>
+<div class="reveal">
+<div class="font-display-lg text-primary mb-2 counter" data-target="50000">50k+</div>
+<div class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">Children Educated</div>
+</div>
+<div class="reveal">
+<div class="font-display-lg text-primary mb-2 counter" data-target="10">10+</div>
+<div class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">Countries Reached</div>
+</div>
+</div>
+</section>
+<!-- Programs Section -->
+<section class="py-32 bg-white" id="programs">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-20 reveal">
+<span class="text-secondary font-label-md text-label-md uppercase tracking-[0.2em] mb-4 block">Our Initiatives</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Pillars of Transformation</h2>
+<div class="w-24 h-1 bg-secondary-fixed mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Cards with subtle 1px border as per guidance -->
+<div class="reveal group border border-secondary-fixed/30 p-8 hover:border-primary transition-all duration-500 bg-surface-bright">
+<span class="material-symbols-outlined text-primary text-[48px] mb-6 block">restaurant</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Hunger Relief</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Strategic distribution networks providing nutritious meals to vulnerable populations daily.</p>
+<a class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-primary transition-colors" href="#">Learn More</a>
+</div>
+<div class="reveal border border-secondary-fixed/30 p-8 hover:border-primary transition-all duration-500 bg-surface-bright" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined text-primary text-[48px] mb-6 block">menu_book</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Education</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Establishing schools and scholarships to ensure every child has a path to a brighter future.</p>
+<a class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-primary transition-colors" href="#">Learn More</a>
+</div>
+<div class="reveal border border-secondary-fixed/30 p-8 hover:border-primary transition-all duration-500 bg-surface-bright" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined text-primary text-[48px] mb-6 block">water_drop</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Safe Water</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Engineering sustainable clean water solutions for remote rural communities worldwide.</p>
+<a class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-primary transition-colors" href="#">Learn More</a>
+</div>
+<div class="reveal border border-secondary-fixed/30 p-8 hover:border-primary transition-all duration-500 bg-surface-bright">
+<span class="material-symbols-outlined text-primary text-[48px] mb-6 block">medical_services</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Healthcare</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Mobile clinics and permanent facilities offering essential medical care and vaccinations.</p>
+<a class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-primary transition-colors" href="#">Learn More</a>
+</div>
+<div class="reveal border border-secondary-fixed/30 p-8 hover:border-primary transition-all duration-500 bg-surface-bright" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined text-primary text-[48px] mb-6 block">female</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Empowerment</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Skill-building workshops and micro-finance opportunities for women in developing regions.</p>
+<a class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-primary transition-colors" href="#">Learn More</a>
+</div>
+<div class="reveal border border-secondary-fixed/30 p-8 hover:border-primary transition-all duration-500 bg-surface-bright" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined text-primary text-[48px] mb-6 block">work</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Employment</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Vocational training programs designed to foster self-sufficiency and economic growth.</p>
+<a class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest underline decoration-2 underline-offset-8 hover:text-primary transition-colors" href="#">Learn More</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Case Studies Horizontal Scroll -->
+<section class="py-32 bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12 flex justify-between items-end">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary">Voices of Change</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real stories from the communities we serve.</p>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="w-12 h-12 border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined">arrow_back</span></button>
+<button class="w-12 h-12 border border-primary flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"><span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+</div>
+<div class="flex gap-8 overflow-x-auto no-scrollbar pb-10 px-margin-mobile md:px-margin-desktop">
+<div class="min-w-[300px] md:min-w-[450px] bg-white border border-secondary-fixed/20 reveal">
+<img class="w-full h-64 object-cover" data-alt="A portrait of a smiling young girl in a vibrant school uniform, holding a notebook in a bright classroom setting. The lighting is warm and golden, reflecting a sense of newfound hope and educational opportunity. The style is professional documentary photography, emphasizing clarity and human connection within the Smile For All branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC67ItRz9RwfOwaW-rjSBSFSymYNkOZE8F1EQJRp7qU3xT1JsutjApSqfqDl0ZNlnXLFNkSp3Y2PyIcy_whT4aYa-Irv7Xr-TdPic_lt85fPDpXBbxfDL7lWleEw3f7z5Me7zVC79uQeMa6K7ZEaahwiXEZhjzaS73Rw1eOi0hgS9UGUHWv0UqW-sS3aeoYyxWA9CI0gehuA9A7kt78SqlFnFrW0MU0K412i2KF_PLAJmpcRj1gzCZ5EFzsxr0lZ8WYpuXz_7Bq5To"/>
+<div class="p-8">
+<span class="font-label-md text-label-md text-secondary-fixed uppercase tracking-widest mb-2 block">Education Success</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-4">Amina's Journey</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">How a small scholarship transformed a village's perspective on girls' education.</p>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[450px] bg-white border border-secondary-fixed/20 reveal" style="transition-delay: 100ms;">
+<img class="w-full h-64 object-cover" data-alt="A group of community members gathering around a newly installed water pump in a rural setting. Clear water is flowing, and the scene is filled with joy and relief. The atmosphere is captured during the blue hour with soft, natural lighting, highlighting the essential nature of clean water initiatives in a high-contrast editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfQiH7ULBRSK68U4KU7NeMFdrGe1NLQ4EfEVBFDB83W4QjuJAa7HCl8gbamHQ4w3AOLWcd4VXnCm4BkafMmXRc_6rIS4cDJIS0OzX66gIhcnBpCjzvi_b7oUeAGv8vfJ6S3Fdh9XjD5OCsUvL70P7XcUf7y3TjHorpNBy4ayIoRcNNmfBJ1MGyxUg4Y-UK8xHGUp0KAO15J8oNddEdXT8kZvZ0vrJRkmaMGsvIQt-5xAatbUGap87Yxemqwu_L8Y7Iq2SXWVrU6AE"/>
+<div class="p-8">
+<span class="font-label-md text-label-md text-secondary-fixed uppercase tracking-widest mb-2 block">Safe Water</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-4">The Blue Well Project</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Providing sustainable water access to 500 households in the semi-arid plains.</p>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[450px] bg-white border border-secondary-fixed/20 reveal" style="transition-delay: 200ms;">
+<img class="w-full h-64 object-cover" data-alt="A close-up of a farmer proudly displaying a handful of healthy, organic harvest. The background shows a lush, well-tended community garden under a bright, clear sky. The image uses a premium corporate aesthetic with shallow depth of field and high saturation on the earth tones, symbolizing growth and agricultural empowerment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMruKeWoNCdko1DPQHf5pDCNxGoOF_fJLFGO7dT61WvN0zI5iLWbDxxiK1kGV7B_qasYqC4xHjdhqhVCpRiPM-SE-2klcveKEiNxbmFVeeE20M0OR7Dqzt1eY9cIfNhlOcP30GJKYnNQx2Tptic0ZLAWBAOMm1sD79a1QCMBfjIaaQOcQV54D02mjGsgRata0lrtVKGcOTlGJ6nFfMjgNQLyzdPkVndV91_I1B9tmsE9wCPIQdvuNJDov4bTygah4I0_noZZSD3SI"/>
+<div class="p-8">
+<span class="font-label-md text-label-md text-secondary-fixed uppercase tracking-widest mb-2 block">Employment</span>
+<h4 class="font-headline-md text-headline-md text-primary mb-4">Sustainable Farming</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Empowering local farmers with modern techniques and seed bank access.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Volunteer Form -->
+<section class="py-32 bg-white" id="volunteer">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Be the Catalyst for Change</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                        Your time and expertise are the most valuable gifts you can give. Join our global network of volunteers making a tangible difference every day.
+                    </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="font-body-md">Remote mentoring opportunities</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="font-body-md">On-the-ground project support</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="font-body-md">Corporate partnership volunteering</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-10 reveal border-t-4 border-primary shadow-xl">
+<form class="space-y-8">
+<div>
+<label class="font-label-md text-label-md uppercase tracking-widest text-primary mb-2 block">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline focus:border-primary focus:ring-0 transition-all py-3 px-0 font-body-md" placeholder="Enter your name" type="text"/>
+</div>
+<div>
+<label class="font-label-md text-label-md uppercase tracking-widest text-primary mb-2 block">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline focus:border-primary focus:ring-0 transition-all py-3 px-0 font-body-md" placeholder="email@example.com" type="email"/>
+</div>
+<div>
+<label class="font-label-md text-label-md uppercase tracking-widest text-primary mb-2 block">Area of Interest</label>
+<select class="w-full bg-transparent border-0 border-b border-outline focus:border-primary focus:ring-0 transition-all py-3 px-0 font-body-md">
+<option>Education &amp; Mentoring</option>
+<option>Healthcare Support</option>
+<option>Logistics &amp; Distribution</option>
+<option>Fundraising &amp; Events</option>
+</select>
+</div>
+<button class="w-full bg-primary text-white py-5 font-label-md text-label-md uppercase tracking-widest font-bold shimmer-btn transition-all">
+                            Apply to Volunteer
+                        </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Donate Section -->
+<section class="py-32 bg-primary text-white relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center relative z-10 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-8">Fuel the Mission</h2>
+<p class="font-body-lg text-body-lg mb-12 max-w-2xl mx-auto opacity-90">100% of public donations go directly to our field programs. Your generosity creates life-changing impact.</p>
+<div class="flex flex-wrap justify-center gap-4 mb-12">
+<button class="min-w-[120px] py-4 border-2 border-secondary-fixed text-secondary-fixed font-headline-md hover:bg-secondary-fixed hover:text-primary transition-all">$25</button>
+<button class="min-w-[120px] py-4 border-2 border-secondary-fixed text-secondary-fixed font-headline-md hover:bg-secondary-fixed hover:text-primary transition-all">$50</button>
+<button class="min-w-[120px] py-4 border-2 border-secondary-fixed bg-secondary-fixed text-primary font-headline-md">$100</button>
+<button class="min-w-[120px] py-4 border-2 border-secondary-fixed text-secondary-fixed font-headline-md hover:bg-secondary-fixed hover:text-primary transition-all">Custom</button>
+</div>
+<button class="bg-secondary-fixed text-primary px-16 py-6 font-label-md text-label-md uppercase tracking-[0.2em] font-extrabold shimmer-btn">
+                    Confirm Donation
+                </button>
+</div>
+</section>
+<!-- Sponsors -->
+<section class="py-24 bg-white border-b border-surface-container-highest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-md text-on-surface-variant uppercase tracking-widest opacity-60">Our Esteemed Partners</h2>
+</div>
+<img class="w-full max-h-96 object-contain grayscale hover:grayscale-0 transition-all duration-700 reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRqDghALkXCFlvRM9atu-hBDMKwjPVDPU8-s5fhJsy0cNbFVvQ6HgZ_W9pGqHMsuWvs4EcPixorD-cADofVfCNdxEYhg7RVnA9INQOBmvDgK5pplUhxB8jfXgaEgLR7haKECVhtvcQ0CD9NAW1EJuML3MmFR7ibxmVIe-_zTsgtJVZz8n2Euecllk9noQY9bHuajvRDbcq9SBLgOjinQzXAlukIQ8x0gRhsNt8puij_W6Vg6RJkwm-saHM2tfFcNqlGGtYX32OLRI"/>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-12 text-center reveal">Frequently Asked Questions</h2>
+<div class="space-y-6 reveal">
+<div class="border-b border-outline pb-4 cursor-pointer group" onclick="this.querySelector('.faq-content').classList.toggle('hidden'); this.querySelector('.faq-icon').innerText = this.querySelector('.faq-content').classList.contains('hidden') ? 'add' : 'remove'">
+<div class="flex justify-between items-center py-4">
+<h4 class="font-headline-md text-[20px] text-primary">How are donations distributed?</h4>
+<span class="material-symbols-outlined faq-icon text-secondary">add</span>
+</div>
+<div class="faq-content hidden font-body-md text-on-surface-variant pb-4">
+                            We operate on a strictly audited 100% model where all public donations fund our programs. Operations costs are covered by private donors and corporate endowments.
+                        </div>
+</div>
+<div class="border-b border-outline pb-4 cursor-pointer group" onclick="this.querySelector('.faq-content').classList.toggle('hidden'); this.querySelector('.faq-icon').innerText = this.querySelector('.faq-content').classList.contains('hidden') ? 'add' : 'remove'">
+<div class="flex justify-between items-center py-4">
+<h4 class="font-headline-md text-[20px] text-primary">Can I volunteer internationally?</h4>
+<span class="material-symbols-outlined faq-icon text-secondary">add</span>
+</div>
+<div class="faq-content hidden font-body-md text-on-surface-variant pb-4">
+                            Yes, we have established on-the-ground programs in 10 countries. International volunteering requires a minimum 3-month commitment and a vetting process.
+                        </div>
+</div>
+<div class="border-b border-outline pb-4 cursor-pointer group" onclick="this.querySelector('.faq-content').classList.toggle('hidden'); this.querySelector('.faq-icon').innerText = this.querySelector('.faq-content').classList.contains('hidden') ? 'add' : 'remove'">
+<div class="flex justify-between items-center py-4">
+<h4 class="font-headline-md text-[20px] text-primary">Are donations tax-deductible?</h4>
+<span class="material-symbols-outlined faq-icon text-secondary">add</span>
+</div>
+<div class="faq-content hidden font-body-md text-on-surface-variant pb-4">
+                            Smile For All is a registered 501(c)(3) nonprofit. All donations are tax-deductible to the full extent of the law in your local jurisdiction.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map & Contact Section -->
+<section class="py-32 bg-white">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="reveal">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Global Headquarters</h2>
+<div class="flex items-start gap-6 mb-8">
+<span class="material-symbols-outlined text-secondary-fixed text-[32px]">location_on</span>
+<div>
+<p class="font-headline-md text-[18px] mb-2">Geneva, Switzerland</p>
+<p class="font-body-md text-on-surface-variant">Rue de Varembé 3,<br/>1202 Genève</p>
+</div>
+</div>
+<div class="flex items-start gap-6 mb-8">
+<span class="material-symbols-outlined text-secondary-fixed text-[32px]">mail</span>
+<div>
+<p class="font-headline-md text-[18px] mb-2">Inquiries</p>
+<p class="font-body-md text-on-surface-variant">contact@smileforall.org<br/>+41 22 730 00 00</p>
+</div>
+</div>
+</div>
+<div class="h-96 md:h-full min-h-[400px] border border-secondary-fixed/30 grayscale reveal">
+<div class="w-full h-full bg-surface-container-high flex items-center justify-center">
+<div class="text-center p-8">
+<span class="material-symbols-outlined text-[64px] text-outline-variant mb-4">map</span>
+<p class="font-label-md text-label-md uppercase tracking-widest text-outline">Map Location: Geneva, Switzerland</p>
+</div>
+</div>
+<div class="hidden" data-location="Geneva, Switzerland" style=""></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component Integration -->
+<footer class="w-full py-16 bg-tertiary border-t border-tertiary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary-fixed text-[32px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+<span class="font-headline-md text-headline-md text-secondary-fixed tracking-tight">Smile For All</span>
+</div>
+<p class="font-body-md text-tertiary-fixed-dim leading-relaxed">
+                    A global foundation dedicated to erasing the boundaries of poverty through education, nutrition, and compassionate action.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-md text-label-md uppercase tracking-widest text-secondary-fixed mb-4">Foundation</h5>
+<a class="font-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-all active:translate-x-1" href="#">Mission</a>
+<a class="font-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-all active:translate-x-1" href="#">Programs</a>
+<a class="font-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-all active:translate-x-1" href="#">Case Studies</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-md text-label-md uppercase tracking-widest text-secondary-fixed mb-4">Engagement</h5>
+<a class="font-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-all active:translate-x-1" href="#">Volunteer</a>
+<a class="font-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-all active:translate-x-1" href="#">Contact</a>
+<a class="font-body-md text-tertiary-fixed-dim hover:text-secondary-fixed transition-all active:translate-x-1" href="#">Partnerships</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="font-label-md text-label-md uppercase tracking-widest text-secondary-fixed mb-4">Newsletter</h5>
+<p class="font-body-md text-tertiary-fixed-dim mb-4">Join our community for impact reports and stories from the field.</p>
+<div class="flex border-b border-tertiary-fixed-dim/30">
+<input class="bg-transparent border-0 text-white w-full py-2 px-0 focus:ring-0 placeholder:text-tertiary-fixed-dim/50" placeholder="Your Email" type="email"/>
+<button class="text-secondary-fixed px-2"><span class="material-symbols-outlined">east</span></button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-16 pt-8 border-t border-tertiary-container/30 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-tertiary-fixed-dim/60">© 2024 Smile For All Foundation. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-tertiary-fixed-dim/60 hover:text-secondary-fixed transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-tertiary-fixed-dim/60 hover:text-secondary-fixed transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-tertiary-fixed-dim/60 hover:text-secondary-fixed transition-all" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Entrance Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+
+        // Simple Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const animate = () => {
+                    const value = +counter.getAttribute('data-target');
+                    const data = +counter.innerText.replace(/[^\d]/g, '');
+                    const time = value / speed;
+                    if (data < value) {
+                        const nextVal = Math.ceil(data + time);
+                        counter.innerText = (nextVal >= 1000000 ? (nextVal/1000000).toFixed(0) + 'M+' : nextVal >= 1000 ? (nextVal/1000).toFixed(0) + 'k+' : nextVal + '+');
+                        setTimeout(animate, 10);
+                    } else {
+                        counter.innerText = (value >= 1000000 ? (value/1000000).toFixed(0) + 'M+' : value >= 1000 ? (value/1000).toFixed(0) + 'k+' : value + '+');
+                    }
+                }
+                animate();
+            });
+        };
+
+        // Trigger counters when impact section is visible
+        const impactObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    startCounters();
+                    impactObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        const impactSection = document.querySelector('#mission');
+        if(impactSection) impactObserver.observe(impactSection);
+
+        // Sticky Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body></html>

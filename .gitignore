@@ -1,0 +1,23 @@
+# Windows / macOS system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE and Editor settings
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Compressed archives
+*.zip
+*.7z
+*.rar
+*.tar.gz
+
+# Logs
+*.log
+
+# Explicitly ensure that images directory is tracked
+!assets/images/
+!assets/images/**/*

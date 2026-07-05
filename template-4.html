@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Hope Initiative | Empowering Humanity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary-fixed-dim": "#ffb77d",
+                "error": "#ba1a1a",
+                "on-secondary-container": "#603100",
+                "surface": "#f8f9fa",
+                "surface-variant": "#e1e3e4",
+                "on-tertiary-fixed-variant": "#574500",
+                "primary-fixed": "#d6e3ff",
+                "background": "#f8f9fa",
+                "tertiary-fixed": "#ffe088",
+                "surface-tint": "#515f78",
+                "primary-fixed-dim": "#b9c7e4",
+                "on-surface-variant": "#44474d",
+                "on-secondary-fixed": "#2f1500",
+                "on-primary": "#ffffff",
+                "surface-dim": "#d9dadb",
+                "tertiary": "#735c00",
+                "on-primary-fixed-variant": "#39475f",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#f3f4f5",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#b9c7e4",
+                "on-surface": "#191c1d",
+                "tertiary-fixed-dim": "#e9c349",
+                "surface-container": "#edeeef",
+                "on-background": "#191c1d",
+                "on-tertiary-container": "#4e3d00",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#6e3900",
+                "outline-variant": "#c5c6cd",
+                "tertiary-container": "#cba72f",
+                "surface-container-highest": "#e1e3e4",
+                "on-secondary": "#ffffff",
+                "primary-container": "#0d1c32",
+                "secondary": "#904d00",
+                "surface-bright": "#f8f9fa",
+                "inverse-surface": "#2e3132",
+                "outline": "#75777e",
+                "secondary-container": "#fd8b00",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-high": "#e7e8e9",
+                "on-primary-container": "#76849f",
+                "on-tertiary-fixed": "#241a00",
+                "primary": "#000000",
+                "inverse-on-surface": "#f0f1f2",
+                "on-primary-fixed": "#0d1c32",
+                "secondary-fixed": "#ffdcc3",
+                "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "section-gap": "120px",
+                "stack-gap": "32px",
+                "gutter": "24px",
+                "container-max": "1280px",
+                "margin-desktop": "48px",
+                "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                "headline-xl-mobile": ["\"Source Serif 4\""],
+                "label-md": ["Hanken Grotesk"],
+                "headline-sm": ["\"Source Serif 4\""],
+                "body-lg": ["Hanken Grotesk"],
+                "headline-xl": ["\"Source Serif 4\""],
+                "headline-md": ["\"Source Serif 4\""],
+                "headline-lg-mobile": ["\"Source Serif 4\""],
+                "body-md": ["Hanken Grotesk"],
+                "headline-lg": ["\"Source Serif 4\""]
+            },
+            "fontSize": {
+                "headline-xl-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-xl": ["60px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .navy-gradient-overlay {
+            background: linear-gradient(180deg, rgba(13, 28, 50, 0.4) 0%, rgba(13, 28, 50, 0.85) 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-dot::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 50%;
+            margin: 2px auto 0;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-active .accordion-content {
+            max-height: 500px;
+        }
+        .sdg-card {
+            transition: transform 0.3s ease;
+        }
+        .sdg-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface overflow-x-hidden">
+<!-- Top Navigation Bar (Fixed for Mobile Shell) -->
+<header class="bg-surface/80 backdrop-blur-md w-full sticky top-0 z-50 border-b border-white/20 shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-headline-sm">public</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Global Hope</span>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-xl font-label-md active:scale-95 transition-transform">
+                Donate
+            </button>
+</div>
+</header>
+<main>
+<!-- 1. Hero Section -->
+<section class="relative h-[85vh] flex items-end transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="absolute inset-0 z-0" data-alt="A cinematic, high-resolution portrait of a smiling young person in a vibrant community setting in East Africa." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBd5luXlmKDXPHlf5psU8i54KxxZu_Om43mnqT6H8wHpigZjcQp7OfjsFnRrGNY0D82pM2k0Ym_b0yX3bbGcxo0S5MfHs-DrvmmUK_I9kabJB3jztR8KHskoOW8ZETO9jDSvwaUUDFptlR2r-BYJHS2w4kQanSysU4NufRRpGVusnL8ir15f1pZgNw3CyaSqHyzo9fvQ0NADAeKm_AUrB1HWqeXUnz6mSkzv1vff4WCSeigr-RbOX0uQw_l2UNSFs-Z4SnfRk5DHQ')"></div>
+<div class="absolute inset-0 navy-gradient-overlay z-10"></div>
+<div class="relative z-20 px-margin-mobile pb-16 w-full">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-white mb-6">
+                    Restoring Dignity Through Local Action.
+                </h1>
+<p class="font-body-lg text-body-lg text-white/90 mb-8 max-w-md">
+                    We empower communities globally to break cycles of poverty through sustainable education, healthcare, and infrastructure.
+                </p>
+<div class="flex flex-col gap-4">
+<button class="bg-secondary-container text-white py-4 rounded-xl font-label-md text-center shadow-lg active:scale-95 transition-all">
+                        Support Our Mission
+                    </button>
+<button class="border-2 border-white/40 text-white py-4 rounded-xl font-label-md text-center hover:bg-white/10 active:scale-95 transition-all">
+                        Watch Our Story
+                    </button>
+</div>
+</div>
+</section>
+<!-- 2. Mission Section -->
+<section class="py-section-gap px-margin-mobile bg-white transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="mb-stack-gap">
+<span class="text-secondary font-label-md tracking-widest uppercase">Our Core Values</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mt-2">A Foundation of Lasting Impact</h2>
+</div>
+<div class="grid gap-stack-gap">
+<div class="flex flex-col gap-3">
+<span class="material-symbols-outlined text-secondary text-headline-md">diversity_1</span>
+<h3 class="font-headline-sm text-headline-sm">Youth Empowerment</h3>
+<p class="font-body-md text-on-surface-variant">Creating vocational training and mentorship paths for the next generation of global leaders.</p>
+</div>
+<div class="flex flex-col gap-3">
+<span class="material-symbols-outlined text-secondary text-headline-md">school</span>
+<h3 class="font-headline-sm text-headline-sm">Education</h3>
+<p class="font-body-md text-on-surface-variant">Building schools and providing digital resources to bridge the global literacy gap.</p>
+</div>
+<div class="flex flex-col gap-3">
+<span class="material-symbols-outlined text-secondary text-headline-md">health_and_safety</span>
+<h3 class="font-headline-sm text-headline-sm">Healthcare Access</h3>
+<p class="font-body-md text-on-surface-variant">Ensuring medical facilities and clean water systems reach underserved rural populations.</p>
+</div>
+</div>
+</section>
+<!-- 3. Our Work Section (Bento-lite) -->
+<section class="py-section-gap px-margin-mobile bg-surface-container-low transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Strategic Programs</h2>
+<p class="font-body-md text-on-surface-variant mt-4">Addressing complex global challenges with precise local solutions.</p>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Program Card 1 -->
+<div class="glass-card rounded-2xl overflow-hidden shadow-sm">
+<div class="h-48 w-full bg-cover bg-center" data-alt="A wide-angle aerial shot of a bustling new community center and garden in a developing region." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1Hi0pigjmai9g2Y7pNwOGO2t01nkOaNVkcl0NIXESGUwne0umi34QKDGS3_9amBJDPFlEDlnq56efYuPQfXvVBBCUGSHRTYT30hud6W-Rf_ljTDBmQFc3Rh-jV7SDqSljr8eZjTSMWWrjBIVGb1THMworlQFM7ofgKwT2F08p6CvsbtgDmXNparNYjI33NqI2wre65lkING7-1d-1uxk0OasSllWYlu7UuYro6iFnpNtIvs8a6OKB12rECSA4iHakg2avPm15xQ')"></div>
+<div class="p-6">
+<h4 class="font-headline-sm text-headline-sm mb-2">Community Development</h4>
+<p class="font-body-md text-on-surface-variant mb-4">Empowering villages with self-sustaining micro-grids and modern agricultural techniques.</p>
+<a class="text-secondary font-label-md flex items-center gap-2" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<!-- Program Card 2 -->
+<div class="glass-card rounded-2xl overflow-hidden shadow-sm">
+<div class="h-48 w-full bg-cover bg-center" data-alt="A focused image of emergency relief workers distributing high-quality medical supplies." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNjiris5qSfi0h9R52hN_XL4s664CsEpBON-ROY6KCXGQYMwsc5FftlGJuP_V17-1i7xlDFdRjtHoldIDTdQXOabziAW-8IqB1c79yAW8-xJoCAogSBJpD2_fxAqbC6gX5QCDo7OF7FG3jBbGlqoTC6lKXTNngN1PUhOT1ioipuT5aP62OkEf1aFn-sKaaGZ3UOX61y-0eb3u6Z7jCcKnsEn5G54tjTZhjw1q7hpXfemtvWp6EbS2uWKZqlO5VF5FJkq2qP5KW0Q')"></div>
+<div class="p-6">
+<h4 class="font-headline-sm text-headline-sm mb-2">Disaster Relief</h4>
+<p class="font-body-md text-on-surface-variant mb-4">Rapid response teams deploying life-saving aid and infrastructure in crisis zones.</p>
+<a class="text-secondary font-label-md flex items-center gap-2" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Communities (Map/Global Presence) -->
+<section class="py-section-gap px-margin-mobile text-center bg-primary-container text-white overflow-hidden relative transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="absolute inset-0 opacity-10"></div>
+<div class="relative z-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">A Global Network</h2>
+<p class="font-body-md text-white/80 mb-10">Active operations across 42 countries, touching lives from the Andes to the Mekong.</p>
+<div class="aspect-square bg-white/5 rounded-full border border-white/10 flex items-center justify-center p-4">
+<img alt="A diverse team of humanitarian workers" class="w-full h-full object-cover rounded-full opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLuz0j_c2NpKCM4CGfJqeikVnJ1PBy5OkreI4VpR7TOeLJ7erRWBQCutBwU-eEM8zFkoENEJ5iiIjHvyUJ8ErWmqaKHmdmqu2Qu3no2JwuFpGSOw_mt9KlPR7YTFT6G2GYo01jKtiHFCEsWZukBEC9qTDZ7KrUJqKzpAjP2XAIy6PZUjPg8uyoNpdyHPPBdqH7Obdj7iK45YV07F5wHeSlUMftZQ19NoTIgOXk4bLjN46Za3fkUc5RAKNQ"/>
+</div>
+<div class="mt-12 flex justify-center gap-8">
+<div>
+<p class="font-headline-md text-headline-md text-secondary-fixed-dim">42</p>
+<p class="font-label-md text-white/60">Countries</p>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-secondary-fixed-dim">150+</p>
+<p class="font-label-md text-white/60">Local Partners</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Statistics Section -->
+<section class="py-section-gap px-margin-mobile bg-white transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="grid gap-12">
+<div class="text-center p-8 glass-card border-tertiary-container/30 rounded-3xl">
+<p class="text-tertiary font-headline-xl text-headline-xl font-bold">1M+</p>
+<p class="font-label-md text-primary tracking-[0.2em] uppercase mt-2">Lives Impacted</p>
+</div>
+<div class="text-center p-8 glass-card border-tertiary-container/30 rounded-3xl">
+<p class="text-tertiary font-headline-xl text-headline-xl font-bold">$12.4M</p>
+<p class="font-label-md text-primary tracking-[0.2em] uppercase mt-2">Annual Funding</p>
+</div>
+<div class="text-center p-8 glass-card border-tertiary-container/30 rounded-3xl">
+<p class="text-tertiary font-headline-xl text-headline-xl font-bold">92%</p>
+<p class="font-label-md text-primary tracking-[0.2em] uppercase mt-2">Direct Field Cost</p>
+</div>
+</div>
+</section>
+<!-- 6. Partners -->
+<section class="py-16 px-margin-mobile bg-surface-container-highest/30 transition-all duration-700 ease-out opacity-0 opacity-100">
+<p class="text-center font-label-md text-on-surface-variant mb-8 opacity-60">TRUSTED BY WORLD ORGANIZATIONS</p>
+<div class="flex flex-wrap justify-center gap-12 grayscale opacity-50">
+<span class="material-symbols-outlined text-[48px]">corporate_fare</span>
+<span class="material-symbols-outlined text-[48px]">account_balance</span>
+<span class="material-symbols-outlined text-[48px]">health_metrics</span>
+<span class="material-symbols-outlined text-[48px]">handshake</span>
+</div>
+</section>
+<!-- 7. Events Section -->
+<section class="py-section-gap px-margin-mobile transition-all duration-700 ease-out opacity-0 opacity-100">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-8">Get Involved</h2>
+<div class="flex flex-col gap-6">
+<!-- Event Card -->
+<div class="p-6 border-l-4 border-secondary-container bg-white shadow-sm flex flex-col gap-2">
+<span class="font-label-md text-secondary">NOV 14, 2024</span>
+<h4 class="font-headline-sm text-headline-sm">Annual Charity Gala: New York</h4>
+<p class="font-body-md text-on-surface-variant">An evening of celebration and fundraising for the Education First fund.</p>
+<button class="mt-4 text-secondary font-bold text-left underline underline-offset-4">Register Now</button>
+</div>
+<div class="p-6 border-l-4 border-secondary-container bg-white shadow-sm flex flex-col gap-2">
+<span class="font-label-md text-secondary">DEC 02, 2024</span>
+<h4 class="font-headline-sm text-headline-sm">Giving Tuesday: Global Drive</h4>
+<p class="font-body-md text-on-surface-variant">Help us double our impact in a 24-hour worldwide donation marathon.</p>
+<button class="mt-4 text-secondary font-bold text-left underline underline-offset-4">Join Drive</button>
+</div>
+</div>
+</section>
+<!-- 8. Testimonials (Glass Style) -->
+<section class="py-section-gap px-margin-mobile bg-primary-container relative transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="absolute inset-0 opacity-20">
+<div class="w-full h-full bg-cover" data-alt="A soft background of a sunlit medical clinic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDH8JkA5hV90d0WTBUSEzwCwKsUl1Xb_EuYHqX-WjNXHrcSbV3raKyeKWI5i7s9E_OB8DkF7ypASe_TxxaMB2aS1ChH8UMIp-xST4COtWVOYb5VkEjrh6AzyseOiiA4AUZWDrEZFGMmJ9n6Up4ery5ovyUGyIqTgrnQpEjD7tN_l8kY0Q5zS0IlURsDFta_6tqwnWnB9DlgGD6z_eR5C_NvTc17H2Uoggaj0rcPjoBlVcV18Ep-HwK0bWmGQ72KfTzD-qnqP7D3Q')"></div>
+</div>
+<div class="relative z-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white text-center mb-12">Voices of Impact</h2>
+<div class="glass-card p-8 rounded-3xl text-primary-container">
+<span class="material-symbols-outlined text-secondary text-headline-md mb-4" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<p class="font-body-lg text-body-lg italic mb-6">"Before the Global Hope Initiative school, I had to walk 5 miles for any form of education. Today, I am studying to be a doctor to serve my own village."</p>
+<div>
+<p class="font-label-md font-bold text-primary">Amina J.</p>
+<p class="font-label-md text-on-surface-variant">Scholarship Recipient, Kenya</p>
+</div>
+</div>
+</div>
+</section>
+<!-- NEW SECTION: Transparency & Funding -->
+<section class="py-section-gap px-margin-mobile bg-white transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="text-center mb-12">
+<span class="text-secondary font-label-md tracking-widest uppercase">Financial Stewardship</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mt-2">Transparency in Every Dollar</h2>
+</div>
+<div class="flex flex-col gap-6">
+<div class="glass-card p-8 rounded-3xl border-tertiary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-9xl">analytics</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="relative w-48 h-48 mb-8">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="45" stroke="#f3f4f5" stroke-width="10"></circle>
+<circle cx="50" cy="50" fill="transparent" r="45" stroke="#735c00" stroke-dasharray="282.7" stroke-dashoffset="22.6" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg text-tertiary leading-none">92%</span>
+<span class="text-label-md text-primary-container">Direct Impact</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 w-full">
+<div class="flex items-center justify-between border-b border-surface-variant pb-3">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="font-body-md">Field Programs</span>
+</div>
+<span class="font-headline-sm">92%</span>
+</div>
+<div class="flex items-center justify-between border-b border-surface-variant pb-3">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="font-body-md">Fundraising</span>
+</div>
+<span class="font-headline-sm">5%</span>
+</div>
+<div class="flex items-center justify-between border-b border-surface-variant pb-3">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="font-body-md">Administration</span>
+</div>
+<span class="font-headline-sm">3%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- NEW SECTION: Sustainable Development Goals (SDGs) -->
+<section class="py-section-gap px-margin-mobile bg-surface-container-low transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="text-center mb-12">
+<span class="text-secondary font-label-md tracking-widest uppercase">Global Alignment</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mt-2">Advancing the UN SDGs</h2>
+<p class="font-body-md text-on-surface-variant mt-4">Our strategy is deeply integrated with the United Nations' vision for a better world.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="sdg-card bg-primary-container p-6 rounded-2xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[40px] mb-4">group</span>
+<h4 class="text-white font-label-md">Goal 1: No Poverty</h4>
+</div>
+<div class="sdg-card bg-white p-6 rounded-2xl border border-outline-variant flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary text-[40px] mb-4">school</span>
+<h4 class="text-primary font-label-md">Goal 4: Quality Education</h4>
+</div>
+<div class="sdg-card bg-white p-6 rounded-2xl border border-outline-variant flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary text-[40px] mb-4">water_drop</span>
+<h4 class="text-primary font-label-md">Goal 6: Clean Water</h4>
+</div>
+<div class="sdg-card bg-primary-container p-6 rounded-2xl flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[40px] mb-4">health_and_safety</span>
+<h4 class="text-white font-label-md">Goal 3: Good Health</h4>
+</div>
+</div>
+</section>
+<!-- NEW SECTION: Our Global Footprint -->
+<section class="py-section-gap px-margin-mobile bg-white transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="text-center mb-12">
+<span class="text-secondary font-label-md tracking-widest uppercase">Regional Impact</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mt-2">Our Global Footprint</h2>
+</div>
+<div class="relative mb-12">
+<!-- Stylized World Map Placeholder / SVG Representative -->
+<div class="w-full aspect-[16/9] bg-surface-container-high rounded-3xl overflow-hidden relative border border-outline-variant">
+<svg class="w-full h-full opacity-30" viewbox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+<path d="M150,150 Q200,100 250,150 T350,150 T450,150 T550,150 T650,150" fill="#0d1c32" opacity="0.5" stroke-width="0"></path>
+<circle class="animate-pulse" cx="200" cy="180" fill="#fd8b00" r="8"></circle>
+<circle class="animate-pulse" cx="580" cy="220" fill="#fd8b00" r="8"></circle>
+<circle class="animate-pulse" cx="420" cy="140" fill="#fd8b00" r="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center text-on-surface-variant/20 font-bold">WORLD MAP VISUALIZATION</div>
+</div>
+</div>
+<div class="grid gap-6">
+<div class="flex items-start gap-4 p-4 border-b border-surface-variant">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<div>
+<h4 class="font-headline-sm text-[20px]">Sub-Saharan Africa</h4>
+<p class="font-body-md text-on-surface-variant">240 Schools built, serving 45,000 students annually.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border-b border-surface-variant">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<div>
+<h4 class="font-headline-sm text-[20px]">Southeast Asia</h4>
+<p class="font-body-md text-on-surface-variant">120 Clean water projects completed across 5 nations.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border-b border-surface-variant">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<div>
+<h4 class="font-headline-sm text-[20px]">Latin America</h4>
+<p class="font-body-md text-on-surface-variant">Economic empowerment for 15,000 female entrepreneurs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. FAQ Section -->
+<section class="py-section-gap px-margin-mobile bg-white transition-all duration-700 ease-out opacity-0 opacity-100">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-8 text-center">Common Questions</h2>
+<div class="flex flex-col gap-4">
+<div class="border-b border-surface-variant pb-4 accordion-item" onclick="toggleAccordion(this)">
+<div class="flex justify-between items-center py-2">
+<h5 class="font-label-md text-primary">Where does my donation go?</h5>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform">expand_more</span>
+</div>
+<div class="accordion-content">
+<p class="pt-2 font-body-md text-on-surface-variant">92% of all donations go directly to our field programs. The remaining 8% covers administration and fundraising to ensure long-term sustainability.</p>
+</div>
+</div>
+<div class="border-b border-surface-variant pb-4 accordion-item" onclick="toggleAccordion(this)">
+<div class="flex justify-between items-center py-2">
+<h5 class="font-label-md text-primary">Are you a registered charity?</h5>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform">expand_more</span>
+</div>
+<div class="accordion-content">
+<p class="pt-2 font-body-md text-on-surface-variant">Yes, Global Hope Initiative is a registered 501(c)(3) non-profit organization. All donations are tax-deductible to the extent allowed by law.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. Newsletter -->
+<section class="py-24 px-margin-mobile bg-surface-container-high mx-4 rounded-[40px] mb-24 transition-all duration-700 ease-out opacity-0 opacity-100">
+<div class="text-center">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Stay Informed</h2>
+<p class="font-body-md text-on-surface-variant mb-8">Get monthly updates on our impact and stories from the field.</p>
+<form class="flex flex-col gap-3">
+<input class="bg-white border-outline-variant rounded-xl py-4 px-6 focus:ring-2 focus:ring-secondary-container focus:border-transparent outline-none" placeholder="Email Address" type="email"/>
+<button class="bg-secondary-container text-white py-4 rounded-xl font-label-md active:scale-95 transition-all" type="submit">
+                        Subscribe Now
+                    </button>
+</form>
+</div>
+</section>
+</main>
+<!-- 11. Footer -->
+<footer class="bg-primary-container text-white py-16 px-margin-mobile">
+<div class="flex flex-col gap-12">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-headline-sm">public</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight">Global Hope</span>
+</div>
+<p class="font-body-md text-white/60">Empowering humanity through transparency and local action since 2004.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<h6 class="font-label-md text-white border-b border-white/10 pb-2">Organization</h6>
+<a class="text-white/60 font-body-md hover:text-white" href="#">Our Mission</a>
+<a class="text-white/60 font-body-md hover:text-white" href="#">Impact Stories</a>
+<a class="text-white/60 font-body-md hover:text-white" href="#">Annual Report</a>
+</div>
+<div class="flex flex-col gap-4">
+<h6 class="font-label-md text-white border-b border-white/10 pb-2">Support</h6>
+<a class="text-white/60 font-body-md hover:text-white" href="#">Donate Now</a>
+<a class="text-white/60 font-body-md hover:text-white" href="#">Volunteer</a>
+<a class="text-white/60 font-body-md hover:text-white" href="#">Partner with Us</a>
+</div>
+</div>
+<div class="flex gap-6 pt-8 border-t border-white/10">
+<span class="material-symbols-outlined text-white/60">face_nod</span>
+<span class="material-symbols-outlined text-white/60">person_add</span>
+<span class="material-symbols-outlined text-white/60">alternate_email</span>
+</div>
+<div class="text-xs text-white/30 pt-4">
+                © 2024 Global Hope Initiative. All Rights Reserved.
+                <div class="flex gap-4 mt-2">
+<a class="" href="#">Privacy Policy</a>
+<a class="" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- FAB for Donation -->
+<div class="fixed bottom-6 right-6 z-50 md:hidden">
+<button class="bg-secondary-container text-white p-4 rounded-full shadow-2xl flex items-center justify-center animate-bounce hover:animate-none">
+<span class="material-symbols-outlined">volunteer_activism</span>
+</button>
+</div>
+<script>
+        function toggleAccordion(element) {
+            const items = document.querySelectorAll('.accordion-item');
+            items.forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('accordion-active');
+                    item.querySelector('span').style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            element.classList.toggle('accordion-active');
+            const icon = element.querySelector('span');
+            if (element.classList.contains('accordion-active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Simple scroll reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'ease-out', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
