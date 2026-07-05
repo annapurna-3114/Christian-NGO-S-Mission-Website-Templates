@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Christian Organisation placeholder image">
+  <rect width="1200" height="800" fill="#f7efe4"/>
+  <rect x="60" y="60" width="1080" height="680" rx="30" fill="#ffffff" stroke="#d4c0a4" stroke-width="6"/>
+  <circle cx="360" cy="300" r="140" fill="#d9c8a3"/>
+  <path d="M250 560c90-120 220-180 360-180s270 60 360 180" fill="#9c6d3f"/>
+  <rect x="240" y="500" width="620" height="80" rx="18" fill="#6f4b28"/>
+  <rect x="240" y="600" width="500" height="30" rx="15" fill="#cda87b"/>
+  <rect x="240" y="645" width="430" height="30" rx="15" fill="#cda87b"/>
+  <text x="600" y="372" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#4f3926">Christian Organisation</text>
+  <text x="600" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#735338">Compassion • Service • Hope</text>
+</svg>

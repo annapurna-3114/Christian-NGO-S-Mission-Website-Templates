@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#f4efe8"/>
+  <rect x="60" y="60" width="1080" height="680" rx="24" fill="#ffffff" stroke="#c7bba8" stroke-width="6"/>
+  <circle cx="340" cy="320" r="140" fill="#d8c6a3"/>
+  <rect x="240" y="490" width="620" height="70" rx="16" fill="#a67c52"/>
+  <rect x="240" y="585" width="500" height="28" rx="14" fill="#d4c1a0"/>
+  <rect x="240" y="628" width="430" height="28" rx="14" fill="#d4c1a0"/>
+  <text x="600" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" fill="#6b4b2a">Christian Organisation Image</text>
+</svg>
